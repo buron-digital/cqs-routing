@@ -8,10 +8,6 @@ use BuronDigital\CQSRouting\Command\Command;
 use BuronDigital\CQSRouting\Test\Domain\Tasks\ReadSide\GetTasks\GetTasksQuery;
 use BuronDigital\CQSRouting\Test\Domain\Tasks\ReadSide\GetTasks\GetTasksQueryHandler;
 use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskCommand;
-use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithClassAttributeCommand;
-use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithMethodAttributeCommand;
-use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithParameterAttributeCommand;
-use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithPropertyAttributeCommand;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -19,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[CoversClass(RemoveDTODefinitionsPass::class)]
 final class RemoveDTODefinitionsPassTest extends TestCase
@@ -94,34 +91,44 @@ final class RemoveDTODefinitionsPassTest extends TestCase
         ];
     }
 
-    /**
-     * @param class-string<Command> $class
-     */
     #[Test]
-    #[DataProvider('classesWithAttribute')]
-    public function definition_with_attribute_is_kept(string $class): void
+    #[DataProvider('commandsWithAttribute')]
+    public function definition_with_attribute_is_kept(Command $command): void
     {
         // -- Arrange
         $container = new ContainerBuilder();
-        $container->register($class);
+        $container->register('command', $command::class);
 
         // -- Act
         new RemoveDTODefinitionsPass()->process($container);
 
         // -- Assert
-        self::assertTrue($container->hasDefinition($class));
+        self::assertTrue($container->hasDefinition('command'));
     }
 
     /**
-     * @return array<string, array{class-string<Command>}>
+     * @return array<string, array{Command}>
      */
-    public static function classesWithAttribute(): array
+    public static function commandsWithAttribute(): array
     {
         return [
-            'class' => [CreateTaskWithClassAttributeCommand::class],
-            'method' => [CreateTaskWithMethodAttributeCommand::class],
-            'parameter' => [CreateTaskWithParameterAttributeCommand::class],
-            'property' => [CreateTaskWithPropertyAttributeCommand::class],
+            'class' => [new #[Groups('task')] class implements Command {}],
+            'property' => [new class implements Command {
+                #[Groups('task')]
+                public string $title = '';
+            }],
+            'method' => [new class implements Command {
+                #[Groups('task')]
+                public function getTitle(): string
+                {
+                    return '';
+                }
+            }],
+            'parameter' => [new class implements Command {
+                public function setTitle(#[\SensitiveParameter] string $title): void
+                {
+                }
+            }],
         ];
     }
 
