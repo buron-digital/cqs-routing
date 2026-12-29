@@ -6,34 +6,40 @@ namespace BuronDigital\CQSRouting\Controller;
 
 use BuronDigital\CQSRouting\HandlerWrapper\DTO\HandlerWrapperStep;
 use BuronDigital\CQSRouting\Query\Query;
+use BuronDigital\CQSRouting\Routing\RouteBuilder;
 use BuronDigital\CQSRouting\Routing\RouteConfigurationBuilder;
 use BuronDigital\CQSRouting\Routing\RoutePayload;
 use BuronDigital\CQSRouting\ServiceMap\ServiceMap;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @psalm-import-type NormalizedConfigurationParameters from RoutePayload
  */
-final class QueryController extends AbstractController
+final readonly class QueryController
 {
     /**
      * @codeCoverageIgnore
      */
     public function __construct(
-        private readonly ServiceMap $serviceMap,
-        private readonly RouteConfigurationBuilder $routeConfigurationBuilder,
+        private ServiceMap $serviceMap,
+        private RouteConfigurationBuilder $routeConfigurationBuilder,
     ) {
     }
 
     /**
-     * We don't type the $routePayload because we never trigger it manually, it's only supplied through Symfony.
+     * The route payload is read from the request attributes instead of being an argument, because resolving an additional controller argument
+     * is comparably expensive and happens on every request.
      */
-    public function handle(
-        Request $request,
-        array $routePayload,
-    ): Response {
+    public function handle(Request $request): Response
+    {
+        /**
+         * We don't type the $routePayload because we never trigger it manually, it's only supplied through Symfony.
+         *
+         * @var array $routePayload
+         */
+        $routePayload = $request->attributes->get(RouteBuilder::ROUTE_PAYLOAD_KEY);
+
         /**
          * @psalm-suppress MixedArgumentTypeCoercion
          */

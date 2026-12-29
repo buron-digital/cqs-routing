@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.0
+
+- Improved the performance of the container build. Commands and queries that are registered as services through a resource are removed at the start of the build and components are tagged through a compiler pass instead of `registerForAutoconfiguration()`. Commands and queries are kept when they have attributes or are configured in any way (for example with tags, arguments or as public service). In case you inject a command or query as a service, define it explicitly with its arguments.
+- Improved the performance of the `CommandController` and `QueryController`. The route payload is read from the request attributes instead of being a controller argument, and the controllers no longer extend the `AbstractController`. This is only relevant when you call `handle()` yourself: the route payload has to be set as request attribute `routePayload`.
+
 ## 3.0.0
 
 - **[Breaking change](./UPGRADE.md#renamed-package-and-namespace)**: Renamed the package from `digital-craftsman/cqs-routing` to `buron-digital/cqs-routing` and the namespace from `DigitalCraftsman\CQSRouting` to `BuronDigital\CQSRouting`. Apart from the names, nothing changed.
