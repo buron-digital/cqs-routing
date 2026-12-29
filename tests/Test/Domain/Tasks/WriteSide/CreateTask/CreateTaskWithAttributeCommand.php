@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask;
+
+use BuronDigital\CQSRouting\Command\Command;
+use Symfony\Component\Serializer\Attribute\SerializedName;
+
+final readonly class CreateTaskWithAttributeCommand implements Command
+{
+    public function __construct(
+        #[SerializedName('task_title')]
+        public string $title,
+    ) {
+    }
+}

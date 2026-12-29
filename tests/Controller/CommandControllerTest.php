@@ -9,6 +9,7 @@ use BuronDigital\CQSRouting\HandlerWrapper\SilentExceptionWrapper;
 use BuronDigital\CQSRouting\RequestDecoder\JsonRequestDecoder;
 use BuronDigital\CQSRouting\ResponseConstructor\EmptyJsonResponseConstructor;
 use BuronDigital\CQSRouting\ResponseConstructor\SerializerJsonResponseConstructor;
+use BuronDigital\CQSRouting\Routing\RouteBuilder;
 use BuronDigital\CQSRouting\Routing\RouteConfigurationBuilder;
 use BuronDigital\CQSRouting\Routing\RoutePayload;
 use BuronDigital\CQSRouting\Test\Application\ConnectionTransactionWrapper;
@@ -147,9 +148,10 @@ final class CommandControllerTest extends TestCase
                 CreateNewsArticleHandlerWrapper::class => null,
             ],
         );
+        $request->attributes->set(RouteBuilder::ROUTE_PAYLOAD_KEY, $routePayload);
 
         // -- Act
-        $controller->handle($request, $routePayload);
+        $controller->handle($request);
 
         // -- Assert
         self::assertCount(1, $newsArticleInMemoryRepository->newsArticles);
@@ -216,9 +218,10 @@ final class CommandControllerTest extends TestCase
                 ConnectionTransactionWrapper::class => null,
             ],
         );
+        $request->attributes->set(RouteBuilder::ROUTE_PAYLOAD_KEY, $routePayload);
 
         // -- Act
-        $response = $controller->handle($request, $routePayload);
+        $response = $controller->handle($request);
 
         // -- Assert
         self::assertSame(Response::HTTP_NO_CONTENT, $response->getStatusCode());
@@ -284,8 +287,9 @@ final class CommandControllerTest extends TestCase
                 ConnectionTransactionWrapper::class => null,
             ],
         );
+        $request->attributes->set(RouteBuilder::ROUTE_PAYLOAD_KEY, $routePayload);
 
         // -- Act
-        $controller->handle($request, $routePayload);
+        $controller->handle($request);
     }
 }

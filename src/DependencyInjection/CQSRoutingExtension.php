@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace BuronDigital\CQSRouting\DependencyInjection;
 
-use BuronDigital\CQSRouting\Command\CommandHandler;
 use BuronDigital\CQSRouting\DTOConstructor\DTOConstructor;
 use BuronDigital\CQSRouting\DTOValidator\DTOValidator;
 use BuronDigital\CQSRouting\HandlerWrapper\HandlerWrapper;
-use BuronDigital\CQSRouting\Query\QueryHandler;
 use BuronDigital\CQSRouting\RequestDataTransformer\RequestDataTransformer;
 use BuronDigital\CQSRouting\RequestDecoder\RequestDecoder;
 use BuronDigital\CQSRouting\RequestValidator\RequestValidator;
@@ -30,42 +28,6 @@ final class CQSRoutingExtension extends Extension
     {
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
         $loader->load('services.yaml');
-
-        $container
-            ->registerForAutoconfiguration(RequestValidator::class)
-            ->addTag('cqs_routing.request_validator');
-
-        $container
-            ->registerForAutoconfiguration(RequestDecoder::class)
-            ->addTag('cqs_routing.request_decoder');
-
-        $container
-            ->registerForAutoconfiguration(RequestDataTransformer::class)
-            ->addTag('cqs_routing.request_data_transformer');
-
-        $container
-            ->registerForAutoconfiguration(DTOConstructor::class)
-            ->addTag('cqs_routing.dto_constructor');
-
-        $container
-            ->registerForAutoconfiguration(DTOValidator::class)
-            ->addTag('cqs_routing.dto_validator');
-
-        $container
-            ->registerForAutoconfiguration(HandlerWrapper::class)
-            ->addTag('cqs_routing.handler_wrapper');
-
-        $container
-            ->registerForAutoconfiguration(CommandHandler::class)
-            ->addTag('cqs_routing.command_handler');
-
-        $container
-            ->registerForAutoconfiguration(QueryHandler::class)
-            ->addTag('cqs_routing.query_handler');
-
-        $container
-            ->registerForAutoconfiguration(ResponseConstructor::class)
-            ->addTag('cqs_routing.response_constructor');
 
         $configuration = new Configuration();
 

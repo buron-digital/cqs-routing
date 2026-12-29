@@ -8,6 +8,7 @@ use BuronDigital\CQSRouting\DTOConstructor\SerializerDTOConstructor;
 use BuronDigital\CQSRouting\RequestDecoder\JsonRequestDecoder;
 use BuronDigital\CQSRouting\ResponseConstructor\EmptyJsonResponseConstructor;
 use BuronDigital\CQSRouting\ResponseConstructor\SerializerJsonResponseConstructor;
+use BuronDigital\CQSRouting\Routing\RouteBuilder;
 use BuronDigital\CQSRouting\Routing\RouteConfigurationBuilder;
 use BuronDigital\CQSRouting\Routing\RoutePayload;
 use BuronDigital\CQSRouting\Test\Application\AddActionIdRequestDataTransformer;
@@ -154,9 +155,10 @@ final class QueryControllerTest extends TestCase
                 GetTasksHandlerWrapper::class => null,
             ],
         );
+        $request->attributes->set(RouteBuilder::ROUTE_PAYLOAD_KEY, $routePayload);
 
         // -- Act
-        $response = $controller->handle($request, $routePayload);
+        $response = $controller->handle($request);
 
         // -- Assert
         /** @var string $body */
@@ -239,8 +241,9 @@ final class QueryControllerTest extends TestCase
                 GetTasksHandlerWrapper::class => null,
             ],
         );
+        $request->attributes->set(RouteBuilder::ROUTE_PAYLOAD_KEY, $routePayload);
 
         // -- Act
-        $controller->handle($request, $routePayload);
+        $controller->handle($request);
     }
 }
