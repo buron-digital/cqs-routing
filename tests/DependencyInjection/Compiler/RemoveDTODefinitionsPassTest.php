@@ -8,7 +8,10 @@ use BuronDigital\CQSRouting\Command\Command;
 use BuronDigital\CQSRouting\Test\Domain\Tasks\ReadSide\GetTasks\GetTasksQuery;
 use BuronDigital\CQSRouting\Test\Domain\Tasks\ReadSide\GetTasks\GetTasksQueryHandler;
 use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskCommand;
-use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithAttributeCommand;
+use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithClassAttributeCommand;
+use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithMethodAttributeCommand;
+use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithParameterAttributeCommand;
+use BuronDigital\CQSRouting\Test\Domain\Tasks\WriteSide\CreateTask\CreateTaskWithPropertyAttributeCommand;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -27,7 +30,10 @@ final class RemoveDTODefinitionsPassTest extends TestCase
 
         // Classes that are registered through a resource are loaded at this point.
         class_exists(CreateTaskCommand::class);
-        class_exists(CreateTaskWithAttributeCommand::class);
+        class_exists(CreateTaskWithClassAttributeCommand::class);
+        class_exists(CreateTaskWithMethodAttributeCommand::class);
+        class_exists(CreateTaskWithParameterAttributeCommand::class);
+        class_exists(CreateTaskWithPropertyAttributeCommand::class);
         class_exists(GetTasksQuery::class);
         class_exists(GetTasksQueryHandler::class);
     }
@@ -88,18 +94,35 @@ final class RemoveDTODefinitionsPassTest extends TestCase
         ];
     }
 
+    /**
+     * @param class-string<Command> $class
+     */
     #[Test]
-    public function definition_with_attribute_is_kept(): void
+    #[DataProvider('classesWithAttribute')]
+    public function definition_with_attribute_is_kept(string $class): void
     {
         // -- Arrange
         $container = new ContainerBuilder();
-        $container->register(CreateTaskWithAttributeCommand::class);
+        $container->register($class);
 
         // -- Act
         new RemoveDTODefinitionsPass()->process($container);
 
         // -- Assert
-        self::assertTrue($container->hasDefinition(CreateTaskWithAttributeCommand::class));
+        self::assertTrue($container->hasDefinition($class));
+    }
+
+    /**
+     * @return array<string, array{class-string<Command>}>
+     */
+    public static function classesWithAttribute(): array
+    {
+        return [
+            'class' => [CreateTaskWithClassAttributeCommand::class],
+            'method' => [CreateTaskWithMethodAttributeCommand::class],
+            'parameter' => [CreateTaskWithParameterAttributeCommand::class],
+            'property' => [CreateTaskWithPropertyAttributeCommand::class],
+        ];
     }
 
     #[Test]
