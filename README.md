@@ -2,7 +2,7 @@
 
 Build Symfony endpoints from small, typed building blocks instead of fat controllers. Each endpoint is just a **command or query**, a **handler** with the business logic and **one route definition**. Everything around it – decoding the request, constructing the DTO, validation, transactions and building the response – is done by reusable components that you configure once.
 
-[![Latest Stable Version](https://img.shields.io/badge/stable-3.0.0-blue)](https://packagist.org/packages/buron-digital/cqs-routing)
+[![Latest Stable Version](https://img.shields.io/badge/stable-3.1.0-blue)](https://packagist.org/packages/buron-digital/cqs-routing)
 [![PHP Version Require](https://img.shields.io/badge/php-8.5|8.6-5b5d95)](https://packagist.org/packages/buron-digital/cqs-routing)
 [![codecov](https://codecov.io/gh/buron-digital/cqs-routing/branch/main/graph/badge.svg?token=YUKRDW1L8G)](https://codecov.io/gh/buron-digital/cqs-routing)
 ![Packagist Downloads](https://img.shields.io/packagist/dt/buron-digital/cqs-routing)
